@@ -1,7 +1,7 @@
 <a href="https://github.com/svviitzerland">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Farhan Aulianda — full stack and cloud engineer" width="100%">
+    <img src="assets/header-light.svg" alt="Farhan Aulianda - full stack and cloud engineer" width="100%">
   </picture>
 </a>
 
@@ -22,7 +22,7 @@
 <a href="https://farhanaulianda.my.id">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
-    <img src="assets/terminal-light.svg" alt="A hooded hacker at a laptop next to a terminal: whoami — full stack and cloud engineer, building products from zero to one" width="100%">
+    <img src="assets/terminal-light.svg" alt="A hooded hacker at a laptop next to a terminal: whoami - full stack and cloud engineer, building products from zero to one" width="100%">
   </picture>
 </a>
 
@@ -41,7 +41,7 @@
 <a href="https://nimbus.farhanaulianda.my.id">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/nimbus-dark.svg">
-    <img src="assets/nimbus-light.svg" alt="Nimbus — learn how internet technology works through play" width="100%">
+    <img src="assets/nimbus-light.svg" alt="Nimbus - learn how internet technology works through play" width="100%">
   </picture>
 </a>
 
@@ -56,7 +56,7 @@
 <br>
 
 ```text
-NIMBUS — learn how technology works by playing
+NIMBUS - learn how technology works by playing
 
   A free, open source, bilingual learning experience. Nim, a little
   cloud in a hard hat, guides six tracks from the basics to AI:

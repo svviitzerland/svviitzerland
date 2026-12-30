@@ -9,3 +9,4 @@ dev.log
 .env
 .env.*
 !.env.example
+__pycache__/
