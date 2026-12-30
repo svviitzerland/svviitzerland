@@ -1,0 +1,40 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"allowJs": false,
+		"checkJs": false,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"paths": {
+			"#lib/*": ["./src/lib/*"],
+			"#data/*": ["./data/*"],
+			"$data": ["./data"],
+			"$data/*": ["./data/*"],
+			"$lib": ["./src/lib"],
+			"$lib/*": ["./src/lib/*"],
+			"$app/types": ["./.svelte-kit/types/index.d.ts"]
+		},
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"strict": true,
+		"noImplicitAny": false,
+		"strictNullChecks": false,
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"noEmit": true
+	},
+	"include": [
+		"src",
+		"data",
+		"scripts",
+		"cloudflare.config.ts",
+		"vite.config.ts",
+		"eslint.config.ts",
+		".cloudflare/types",
+		".svelte-kit/ambient.d.ts",
+		".svelte-kit/env.d.ts",
+		".svelte-kit/non-ambient.d.ts"
+	],
+	"exclude": ["node_modules", ".svelte-kit", ".wrangler"]
+}

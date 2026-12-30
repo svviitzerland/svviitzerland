@@ -1,0 +1,384 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/*
+ * Retro monochrome system shared by every page: paper and ink, hairlines,
+ * hard-shadow buttons, a pixel font for labels and a monospace for the rest.
+ */
+
+@theme {
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-pixel: "Silkscreen", "JetBrains Mono", monospace;
+	--font-display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--color-ink: #ececec;
+	--color-dim: #8b8b8b;
+	--color-faint: #3a3a3a;
+	--color-paper: #080808;
+}
+
+:root {
+	color-scheme: dark;
+	--ink: #ececec;
+	--dim: #8b8b8b;
+	--faint: #2c2c2c;
+	--paper: #080808;
+}
+
+html {
+	background: var(--paper);
+	color: var(--ink);
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: var(--font-mono);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+}
+
+/* tiny pixel-font labels: section numbers, captions, metadata */
+.label {
+	font-family: var(--font-pixel);
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--dim);
+}
+
+/* a framed panel with crosshair marks in the corners */
+.panel {
+	position: relative;
+	background: rgb(8 8 8 / 0.82);
+	border: 1px solid rgb(236 236 236 / 0.22);
+	backdrop-filter: blur(2px);
+}
+.panel::before,
+.panel::after {
+	content: "";
+	position: absolute;
+	width: 9px;
+	height: 9px;
+	pointer-events: none;
+}
+.panel::before {
+	top: -5px;
+	left: -5px;
+	background:
+		linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
+		linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+}
+.panel::after {
+	bottom: -5px;
+	right: -5px;
+	background:
+		linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
+		linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat;
+}
+
+/* chunky key with a hard shadow; it sinks into the shadow when pressed */
+.key {
+	--d: 4px;
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6em;
+	padding: 0.65em 1.1em;
+	background: var(--paper);
+	color: var(--ink);
+	border: 2px solid var(--ink);
+	box-shadow: var(--d) var(--d) 0 var(--ink);
+	font-family: var(--font-mono);
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	transition:
+		transform 0.08s steps(2),
+		box-shadow 0.08s steps(2),
+		background 0.1s,
+		color 0.1s;
+	cursor: pointer;
+	user-select: none;
+}
+.key:hover {
+	background: var(--ink);
+	color: var(--paper);
+}
+.key:active,
+.key.pressed {
+	transform: translate(var(--d), var(--d));
+	box-shadow: 0 0 0 var(--ink);
+}
+.key.ghost {
+	box-shadow: none;
+	border-width: 1px;
+}
+
+/*
+ * Panels live in fixed slots over the stage. When a section comes up its
+ * slot switches on like an old CRT (a bright line opening into the panel)
+ * and switches off the same way before the camera flies to the next board.
+ */
+.slot {
+	position: fixed;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+	visibility: hidden;
+	transition: visibility 0s linear 0.3s;
+}
+.slot.live {
+	visibility: visible;
+	transition-delay: 0s;
+}
+.slot .col,
+.slot .copy {
+	animation: crt-off 0.3s steps(6) forwards;
+}
+.slot.live .col,
+.slot.live .copy {
+	animation: crt-on 0.55s steps(11) both;
+}
+@keyframes crt-on {
+	0% {
+		transform: scale(0.02, 0.004);
+		filter: brightness(4);
+	}
+	30% {
+		transform: scale(1, 0.004);
+		filter: brightness(4);
+	}
+	65% {
+		transform: scale(1, 1.03);
+		filter: brightness(1.8);
+	}
+	100% {
+		transform: none;
+		filter: none;
+	}
+}
+@keyframes crt-off {
+	0% {
+		transform: none;
+		filter: none;
+		opacity: 1;
+	}
+	50% {
+		transform: scale(1, 0.004);
+		filter: brightness(4);
+		opacity: 1;
+	}
+	100% {
+		transform: scale(0, 0.004);
+		filter: brightness(4);
+		opacity: 0;
+	}
+}
+
+/* inside a panel, lines step in after the screen has warmed up */
+.reveal {
+	opacity: 0;
+}
+.slot.live .reveal {
+	animation: line-in 0.4s steps(4) both;
+	animation-delay: calc(0.45s + var(--i, 0) * 70ms);
+}
+@keyframes line-in {
+	from {
+		opacity: 0;
+		transform: translateX(-12px);
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+.blink {
+	animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms;
+		animation-iteration-count: 1;
+		transition-duration: 0.001ms;
+	}
+	.reveal {
+		opacity: 1;
+	}
+}
+
+/* page sections: text sits in a column on one side, the 3D stage shows on the other */
+.sec {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	padding: 120px clamp(20px, 6vw, 96px);
+}
+.sec[data-side="right"] {
+	justify-content: flex-end;
+}
+.col {
+	width: min(580px, 100%);
+	padding: clamp(20px, 2.6vw, 34px);
+}
+.chip {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px solid rgb(236 236 236 / 0.3);
+	font: 400 11px var(--font-mono);
+	letter-spacing: 0.06em;
+	color: var(--dim);
+	text-transform: uppercase;
+}
+
+/* the `hack` command shakes the whole page for a moment */
+html.glitch body {
+	animation: glitch 0.12s steps(2) 6;
+}
+@keyframes glitch {
+	50% {
+		transform: translate(3px, -2px);
+		filter: invert(1);
+	}
+}
+
+/* sections where a board in the room is the content: a slim caption at the bottom */
+.sec[data-side="board"] {
+	align-items: flex-end;
+	pointer-events: none;
+	padding-bottom: 56px;
+}
+.sec[data-side="board"] .col {
+	width: min(860px, 100%);
+	pointer-events: auto;
+}
+.sec[data-side="board"] .col.cap {
+	padding: 16px 20px;
+	background: rgb(8 8 8 / 0.88);
+}
+.hint {
+	margin-top: 6px;
+	font-size: 13px;
+	color: var(--dim);
+}
+.hint b {
+	color: var(--ink);
+	font-weight: 700;
+}
+.sec {
+	pointer-events: none;
+}
+/* the slots let clicks through to the room, except on their own controls */
+.sec .col,
+.sec .term,
+.sec button,
+.sec a,
+.hero .term,
+.hero button,
+.hero a {
+	pointer-events: auto;
+}
+
+html.picking {
+	cursor: pointer;
+}
+
+/* walking round the room: the page holds still */
+html.exploring {
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
+/* phones: leave a window at the top of each section so the room shows above the text */
+@media (max-width: 860px) {
+	.sec[data-side="left"],
+	.sec[data-side="right"] {
+		align-items: flex-end;
+		padding-top: 40svh;
+		padding-bottom: 20px;
+	}
+	/* a long panel scrolls inside itself instead of covering the character */
+	.sec[data-side="left"] .col,
+	.sec[data-side="right"] .col {
+		max-height: calc(60svh - 40px);
+		/* scroll up and down only: the corner marks poke out a few pixels. The
+		   page never scrolls through a panel; a swipe from its end moves on to
+		   the next section instead (see +page.svelte) */
+		overflow: hidden auto;
+		overscroll-behavior: contain;
+	}
+}
+
+/* Touch screens: one swipe, one section. The page always comes to rest
+   where a section's shot is held, never halfway through a flight, and even
+   a fast fling stops at every section, so no panel is skipped. Each section
+   carries a screen-tall mark at its start to snap to. Mouse and trackpad get
+   the same through a detent in +page.svelte, since wheels snap poorly. */
+@media (hover: none), (pointer: coarse) {
+	html {
+		scroll-snap-type: y mandatory;
+	}
+}
+.spacer {
+	position: relative;
+}
+.snap {
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 100svh;
+	pointer-events: none;
+}
+
+/* instructions come in two wordings: for a mouse and keyboard, and for touch */
+.touch {
+	display: none;
+}
+@media (hover: none), (pointer: coarse) {
+	.touch {
+		display: inline;
+	}
+	.mouse {
+		display: none;
+	}
+}
+
+/* readable by screen readers and search engines, not shown on screen */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

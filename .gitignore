@@ -1,0 +1,11 @@
+node_modules/
+.svelte-kit/
+.cloudflare/
+.wrangler/
+dev.log
+/blender/
+/scripts/export-room.mts
+/scripts/glb-to-blend.py
+.env
+.env.*
+!.env.example

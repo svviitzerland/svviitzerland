@@ -1,0 +1,49 @@
+{
+	"name": "portfolio",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*",
+		"#data/*": "./data/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"deploy": "cf deploy",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"format": "biome format --write .",
+		"lint": "biome lint .",
+		"check:style": "biome check ."
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.12",
+		"@sveltejs/adapter-cloudflare": "^10.1.0",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"@tailwindcss/typography": "^0.5.20",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.12",
+		"@types/three": "^0.188.0",
+		"cf": "^1.4.0",
+		"handlebars": "^4.7.10",
+		"jiti": "^2.7.0",
+		"mdsvex": "^1.2.0",
+		"puppeteer": "^26.3.0",
+		"svelte": "^5.64.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.6",
+		"wrangler": "^4.177.0"
+	},
+	"dependencies": {
+		"@fontsource/inter": "^6.0.1",
+		"@fontsource/jetbrains-mono": "^6.0.1",
+		"@fontsource/silkscreen": "^6.0.0",
+		"three": "^0.188.0"
+	}
+}
