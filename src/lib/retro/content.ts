@@ -65,9 +65,9 @@ export const nimbus = {
 	name: "Nimbus",
 	url: "https://nimbus.farhanaulianda.my.id",
 	source: "https://github.com/svviitzerland/nimbus",
-	tagline: "Learn the technology behind the internet by playing.",
+	tagline: "Learn how the internet works, from its foundations to AI.",
 	about:
-		"Nimbus is a free, open source, bilingual learning site about how technology works. Nim, a little cloud in a hard hat, guides learners from the basics through networking, the web, cloud and DevOps, security, and AI. Short explanations lead into visual, hands-on experiments, with progress saved in the browser and no account required.",
+		"Nimbus is a free, open source, bilingual playground for exploring how technology works - from networks and the web to cloud, security, and AI. Learn through visual, hands-on experiments, with progress saved in your browser and no account required.",
 	/** what you can learn there, in the order the site offers it */
 	tracks: ["From zero", "Network", "Web", "Cloud & DevOps", "Security", "AI & ML"],
 	languages: "Bahasa Indonesia and English",
